@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kedai Kopi R5 - Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --color-primary: #0b6b3a;
+            --color-secondary: #2e8b57;
+            --color-accent: #52b788;
+            --color-light-bg: #f1f5f3;
+            --color-white: #ffffff;
+            --color-text: #1b1b1b;
+            --color-text-muted: #666666;
+            --color-border: #d4e8e0;
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-light: 0 2px 8px rgba(11, 107, 58, 0.08);
+            --shadow-hover: 0 8px 24px rgba(11, 107, 58, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            font-family: var(--font-body);
+            background-color: var(--color-light-bg);
+            color: var(--color-text);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--spacing-md) var(--spacing-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-light);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .cart-btn {
+            background: none;
+            border: 2px solid var(--color-white);
+            color: var(--color-white);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-btn:hover {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            transform: scale(1.05);
+        }
+
+        /* ===== MAIN ===== */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: var(--spacing-lg);
+            padding-bottom: 100px;
+        }
+
+        /* ===== SEARCH BAR ===== */
+        .search-container {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+            background-color: var(--color-white);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.1);
+        }
+
+        /* ===== FILTER PILLS ===== */
+        .filter-container {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.75rem;
+            border: 2px solid var(--color-primary);
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            background-color: var(--color-accent);
+            color: var(--color-white);
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-color: var(--color-primary);
+        }
+
+        /* ===== MENU CARD ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .menu-card {
+            background: var(--color-white);
+            border: 2px solid var(--color-border);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            transition: var(--transition);
+            opacity: 0;
+            animation: slideUp 0.4s ease-out forwards;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-accent);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-name {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--spacing-sm);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            line-height: 1.4;
+            min-height: 2.5em;
+        }
+
+        .card-price {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--color-secondary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--color-text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER FIXED ===== */
+        footer {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            text-align: center;
+            padding: var(--spacing-md);
+            font-size: 0.9rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 -2px 8px rgba(11, 107, 58, 0.15);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            main {
+                padding: var(--spacing-sm);
+                padding-bottom: 100px;
+            }
+            
+            .filter-container {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">KEDAI KOPI R5</div>
+        
+    </div>
+</header>
+
+<main>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Cari menu...">
+    </div>
+
+    <!-- Filter Pills -->
+    <div class="filter-container">
+        <button class="filter-btn active" data-category="semua">Semua</button>
+        <button class="filter-btn" data-category="kopi">Kopi</button>
+        <button class="filter-btn" data-category="non-coffee">Non Coffee</button>
+        <button class="filter-btn" data-category="makanan">Makanan</button>
+        <button class="filter-btn" data-category="snack">Snack</button>
+    </div>
+
+    <!-- Menu Grid -->
+    <section>
+        <div id="menuGrid" class="menu-grid"></div>
+        <div id="emptyState" class="empty-state" style="display:none;">
+            Tidak ada menu ditemukan.
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2025 Kedai Kopi R5. Semua Hak Dilindungi.
+</footer>
+
+<script>
+    const menuItems = [
+        { id: 1, name: 'Espresso', category: 'kopi', price: 18000, description: 'Kopi shot kuat dan aromatik.' },
+        { id: 2, name: 'Americano', category: 'kopi', price: 22000, description: 'Espresso dengan air panas, rasa lebih ringan.' },
+        { id: 3, name: 'Cappuccino', category: 'kopi', price: 28000, description: 'Espresso, susu, dan foam seimbang.' },
+        { id: 4, name: 'Latte', category: 'kopi', price: 32000, description: 'Kopi susu creamy dengan rasa lembut.' },
+        { id: 5, name: 'Flat White', category: 'kopi', price: 30000, description: 'Espresso dan susu microfoam halus.' },
+        { id: 6, name: 'Green Tea Latte', category: 'non-coffee', price: 26000, description: 'Matcha premium dengan susu lembut.' },
+        { id: 7, name: 'Matcha Latte', category: 'non-coffee', price: 28000, description: 'Matcha kuat dengan aroma khas Jepang.' },
+        { id: 8, name: 'Fresh Lemonade', category: 'non-coffee', price: 20000, description: 'Lemon segar, rasa asam manis menyegarkan.' },
+        { id: 9, name: 'Chamomile Tea', category: 'non-coffee', price: 18000, description: 'Teh herbal menenangkan untuk relaksasi.' },
+        { id: 10, name: 'Nasi Goreng', category: 'makanan', price: 45000, description: 'Nasi goreng spesial dengan bumbu khas.' },
+        { id: 11, name: 'Pasta Carbonara', category: 'makanan', price: 48000, description: 'Pasta creamy dengan keju dan smoked beef.' },
+        { id: 12, name: 'Grilled Chicken', category: 'makanan', price: 52000, description: 'Ayam panggang bumbu rempah wangi.' },
+        { id: 13, name: 'Croissant', category: 'snack', price: 24000, description: 'Croissant lembut dengan lapisan buttery.' },
+        { id: 14, name: 'Chocolate Cake', category: 'snack', price: 32000, description: 'Kue coklat moist dengan topping rich.' },
+        { id: 15, name: 'Blueberry Muffin', category: 'snack', price: 22000, description: 'Muffin lembut dengan potongan blueberry.' }
+    ];
+
+    const menuGrid = document.getElementById("menuGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    let currentCategory = 'semua';
+    let currentSearch = '';
+
+    // Render Menu
+    function renderMenu(items) {
+        menuGrid.innerHTML = "";
+        
+        if (items.length === 0) {
+            emptyState.style.display = "block";
+            menuGrid.style.display = "none";
+            return;
+        }
+
+        emptyState.style.display = "none";
+        menuGrid.style.display = "grid";
+
+        items.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "menu-card";
+            card.style.animationDelay = `${index * 0.05}s`;
+            card.innerHTML = `
+                <div class="card-name">${item.name}</div>
+                <div class="card-desc">${item.description}</div>
+                <div class="card-price">Rp ${item.price.toLocaleString("id-ID")}</div>
+            `;
+            menuGrid.appendChild(card);
+        });
+    }
+
+    // Filter Menu
+    function filterMenu() {
+        let filtered = menuItems;
+
+        // Filter by category
+        if (currentCategory !== 'semua') {
+            filtered = filtered.filter(item => item.category === currentCategory);
+        }
+
+        // Filter by search
+        if (currentSearch) {
+            filtered = filtered.filter(item => 
+                item.name.toLowerCase().includes(currentSearch.toLowerCase())
+            );
+        }
+
+        renderMenu(filtered);
+    }
+
+    // Filter Button Click
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentCategory = this.getAttribute('data-category');
+            filterMenu();
+        });
+    });
+
+    // Search Input
+    searchInput.addEventListener('input', function() {
+        currentSearch = this.value;
+        filterMenu();
+    });
+
+    // Initial Render
+    renderMenu(menuItems);
+</script>
+
+</body>
+</html>
